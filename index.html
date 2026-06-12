@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>色が変わるリンゴ</title>
+<style>
+body{
+    text-align:center;
+    font-family:sans-serif;
+}
+svg{
+    width:120px;
+    height:120px;
+}
+</style>
+</head>
+<body>
+
+<h1>色が変わるリンゴ</h1>
+
+<div id="apple"></div>
+
+<button onclick="changeColor()">色を変える</button>
+
+<script>
+
+const colors = [
+"red",
+"blue",
+"green",
+"yellow",
+"purple",
+"orange"
+];
+
+document.getElementById("apple").innerHTML = `
+<svg viewBox="0 0 100 100">
+    <ellipse id="fruit"
+        cx="50" cy="55"
+        rx="30" ry="30"
+        fill="red"/>
+
+    <rect
+        x="47" y="10"
+        width="6"
+        height="18"
+        fill="brown"/>
+
+    <ellipse
+        cx="62" cy="18"
+        rx="12"
+        ry="6"
+        fill="green"
+        transform="rotate(-30 62 18)"/>
+</svg>
+`;
+
+function changeColor(){
+
+    const color =
+    colors[Math.floor(Math.random()*colors.length)];
+
+    document
+    .getElementById("fruit")
+    .setAttribute("fill",color);
+}
+
+</script>
+
+</body>
+</html>
